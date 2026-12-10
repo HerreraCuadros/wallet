@@ -1,0 +1,12 @@
+# Binaries
+*.exe
+/bin/
+/server
+
+# Test / coverage output
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
