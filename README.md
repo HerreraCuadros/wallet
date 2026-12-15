@@ -6,8 +6,17 @@ Microservicio servico para la gestión de cuentas (solo creación de cuentas) y 
 
 
 ```bash
+cd backend
 go run ./cmd/server          # escucha en :8080
 go test -race ./...          # pruebas (el flag -race requiere CGO_ENABLED=1 y gcc en Windows)
+```
+
+Pantalla (con el backend corriendo en :8080):
+
+```bash
+cd frontend
+npm install
+npm run dev                  # abre la URL que muestra Vite; el proxy /api reenvía al backend
 ```
 
 ```bash
