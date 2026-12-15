@@ -12,15 +12,20 @@ export function TransferSection() {
   const [amount, setAmount] = useState('')
   const { data, error, loading, run } = useApiAction<Transfer>()
 
-  function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    void run(() =>
+    const succeeded = await run(() =>
       createTransfer({
         from_account_id: fromAccountId,
         to_account_id: toAccountId,
         amount: Number(amount),
       }),
     )
+    if (succeeded) {
+      setFromAccountId('')
+      setToAccountId('')
+      setAmount('')
+    }
   }
 
   return (
@@ -45,7 +50,7 @@ export function TransferSection() {
         />
         <SubmitButton label="Transferir" loading={loading} />
       </form>
-      <ResultView data={data} error={error} />
+      <ResultView title="Última transferencia" data={data} error={error} />
     </section>
   )
 }

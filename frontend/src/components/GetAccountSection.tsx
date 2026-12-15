@@ -10,9 +10,10 @@ export function GetAccountSection() {
   const [id, setId] = useState('')
   const { data, error, loading, run } = useApiAction<Account>()
 
-  function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    void run(() => getAccount(id))
+    const succeeded = await run(() => getAccount(id))
+    if (succeeded) setId('')
   }
 
   return (
@@ -22,7 +23,7 @@ export function GetAccountSection() {
         <Field label="Id de la cuenta" value={id} onChange={setId} />
         <SubmitButton label="Consultar" loading={loading} />
       </form>
-      <ResultView data={data} error={error} />
+      <ResultView title="Última consulta" data={data} error={error} />
     </section>
   )
 }

@@ -11,11 +11,15 @@ export function CreateAccountSection() {
   const [initialBalance, setInitialBalance] = useState('')
   const { data, error, loading, run } = useApiAction<Account>()
 
-  function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    void run(() =>
+    const succeeded = await run(() =>
       createAccount({ owner, initial_balance: Number(initialBalance) }),
     )
+    if (succeeded) {
+      setOwner('')
+      setInitialBalance('')
+    }
   }
 
   return (
@@ -31,7 +35,7 @@ export function CreateAccountSection() {
         />
         <SubmitButton label="Crear cuenta" loading={loading} />
       </form>
-      <ResultView data={data} error={error} />
+      <ResultView title="Última cuenta creada" data={data} error={error} />
     </section>
   )
 }

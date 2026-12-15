@@ -72,7 +72,20 @@ button:disabled {
   border: 1px solid #a6d9b6;
 }
 
-.result.success div {
+.result-title {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1b5e32;
+}
+
+.result.success dl {
+  margin: 0;
+}
+
+.result.success dl div {
   display: flex;
   gap: 8px;
 }
