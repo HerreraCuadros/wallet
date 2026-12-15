@@ -1,9 +1,9 @@
-# Binaries
+# Go binaries
 *.exe
-/bin/
-/server
+/backend/bin/
+/backend/server
 
-# Test / coverage output
+# Go test / coverage output
 *.test
 *.out
 
